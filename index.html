@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galaksi High International School</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:linear-gradient(135deg,#0f0c29,#302b63,#24243e,#ff00cc);
+color:white;
+min-height:100vh;
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+padding:20px;
+}
+
+.header{
+text-align:center;
+padding:30px;
+}
+
+.header h1{
+font-size:40px;
+text-shadow:0 0 20px #ff00cc;
+}
+
+.card{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(12px);
+padding:20px;
+border-radius:20px;
+margin-top:20px;
+}
+
+input,select,button{
+width:100%;
+padding:12px;
+margin:8px 0;
+border:none;
+border-radius:10px;
+}
+
+button{
+background:linear-gradient(90deg,#7b2ff7,#00c6ff,#ff00cc);
+color:white;
+cursor:pointer;
+}
+
+.logout{
+background:red;
+}
+
+#halaman{
+display:none;
+}
+
+table{
+width:100%;
+margin-top:10px;
+border-collapse:collapse;
+background:white;
+color:black;
+font-size:12px;
+}
+
+th{
+background:#7b2ff7;
+color:white;
+padding:8px;
+}
+
+td{
+padding:6px;
+text-align:center;
+}
+
+tr:nth-child(even){
+background:#eee;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+<h1>🌌 GALAKSI HIGH INTERNATIONAL SCHOOL</h1>
+<p>Sekolah masa depan berbasis teknologi modern</p>
+</div>
+
+<!-- LOGIN -->
+<div class="card" id="loginPage">
+<h2>LOGIN</h2>
+
+<select id="role">
+<option value="">Pilih</option>
+<option value="admin">Admin</option>
+<option value="user">User</option>
+</select>
+
+<input type="text" id="username" placeholder="Username">
+<input type="password" id="password" placeholder="Password">
+
+<button onclick="login()">Masuk</button>
+</div>
+
+<!-- HALAMAN UTAMA -->
+<div id="halaman">
+
+<button class="logout" onclick="logout()">Logout</button>
+
+<!-- DATA SEKOLAH -->
+<div class="card">
+<h2>🏫 Data Sekolah</h2>
+<ul>
+<li>Nama Sekolah : Galaksi High International School</li>
+<li>Alamat : Medan, Sumatera Utara</li>
+<li>Akreditasi : A</li>
+<li>No Telepon : 061-1234567</li>
+<li>Email : galaksi.school@gmail.com</li>
+<li>Kepala Sekolah : Ibu Rahma S.Pd</li>
+</ul>
+</div>
+
+<!-- DATA GURU -->
+<div class="card">
+<h2>👨‍🏫 Data Guru (10 Orang)</h2>
+<table>
+<tr><th>No</th><th>Nama</th><th>Mata Pelajaran</th></tr>
+<tr><td>1</td><td>Ibu Siti</td><td>Bahasa Indonesia</td></tr>
+<tr><td>2</td><td>Bapak Ahmad</td><td>Matematika</td></tr>
+<tr><td>3</td><td>Ibu Rina</td><td>Bahasa Inggris</td></tr>
+<tr><td>4</td><td>Bapak Dedi</td><td>Fisika</td></tr>
+<tr><td>5</td><td>Ibu Maya</td><td>Biologi</td></tr>
+<tr><td>6</td><td>Bapak Andi</td><td>Informatika</td></tr>
+<tr><td>7</td><td>Ibu Putri</td><td>Kimia</td></tr>
+<tr><td>8</td><td>Bapak Joko</td><td>IPS</td></tr>
+<tr><td>9</td><td>Ibu Lina</td><td>PKN</td></tr>
+<tr><td>10</td><td>Bapak Rudi</td><td>Sejarah</td></tr>
+</table>
+</div>
+
+<!-- NILAI SISWA -->
+<div class="card">
+<h2>📊 Nilai 20 Siswa</h2>
+<table>
+<tr>
+<th>No</th><th>Nama</th>
+<th>MTK</th><th>BIN</th><th>BING</th>
+<th>Fisika</th><th>Kimia</th><th>Biologi</th>
+<th>Informatika</th><th>IPS</th><th>PKN</th><th>Sejarah</th>
+<th>Ranking</th>
+</tr>
+
+<tr><td>1</td><td>Aldo</td><td>90</td><td>88</td><td>87</td><td>91</td><td>89</td><td>90</td><td>92</td><td>88</td><td>90</td><td>89</td><td>1</td></tr>
+<tr><td>2</td><td>Cinta</td><td>88</td><td>87</td><td>86</td><td>90</td><td>88</td><td>89</td><td>90</td><td>87</td><td>88</td><td>87</td><td>2</td></tr>
+<tr><td>3</td><td>Raka</td><td>85</td><td>84</td><td>86</td><td>88</td><td>85</td><td>87</td><td>88</td><td>85</td><td>86</td><td>85</td><td>3</td></tr>
+<tr><td>4</td><td>Nadia</td><td>84</td><td>83</td><td>85</td><td>87</td><td>84</td><td>86</td><td>87</td><td>84</td><td>85</td><td>84</td><td>4</td></tr>
+<tr><td>5</td><td>Dina</td><td>83</td><td>82</td><td>84</td><td>86</td><td>83</td><td>85</td><td>86</td><td>83</td><td>84</td><td>83</td><td>5</td></tr>
+<tr><td>6</td><td>Putra</td><td>82</td><td>81</td><td>83</td><td>85</td><td>82</td><td>84</td><td>85</td><td>82</td><td>83</td><td>82</td><td>6</td></tr>
+<tr><td>7</td><td>Salsa</td><td>81</td><td>80</td><td>82</td><td>84</td><td>81</td><td>83</td><td>84</td><td>81</td><td>82</td><td>81</td><td>7</td></tr>
+<tr><td>8</td><td>Rina</td><td>80</td><td>79</td><td>81</td><td>83</td><td>80</td><td>82</td><td>83</td><td>80</td><td>81</td><td>80</td><td>8</td></tr>
+<tr><td>9</td><td>Bayu</td><td>79</td><td>78</td><td>80</td><td>82</td><td>79</td><td>81</td><td>82</td><td>79</td><td>80</td><td>79</td><td>9</td></tr>
+<tr><td>10</td><td>Fajar</td><td>78</td><td>77</td><td>79</td><td>81</td><td>78</td><td>80</td><td>81</td><td>78</td><td>79</td><td>78</td><td>10</td></tr>
+<tr><td>11</td><td>Andi</td><td>77</td><td>76</td><td>78</td><td>80</td><td>77</td><td>79</td><td>80</td><td>77</td><td>78</td><td>77</td><td>11</td></tr>
+<tr><td>12</td><td>Siti</td><td>76</td><td>75</td><td>77</td><td>79</td><td>76</td><td>78</td><td>79</td><td>76</td><td>77</td><td>76</td><td>12</td></tr>
+<tr><td>13</td><td>Rizka</td><td>75</td><td>74</td><td>76</td><td>78</td><td>75</td><td>77</td><td>78</td><td>75</td><td>76</td><td>75</td><td>13</td></tr>
+<tr><td>14</td><td>Nabila</td><td>74</td><td>73</td><td>75</td><td>77</td><td>74</td><td>76</td><td>77</td><td>74</td><td>75</td><td>74</td><td>14</td></tr>
+<tr><td>15</td><td>Tasya</td><td>73</td><td>72</td><td>74</td><td>76</td><td>73</td><td>75</td><td>76</td><td>73</td><td>74</td><td>73</td><td>15</td></tr>
+<tr><td>16</td><td>Keyla</td><td>72</td><td>71</td><td>73</td><td>75</td><td>72</td><td>74</td><td>75</td><td>72</td><td>73</td><td>72</td><td>16</td></tr>
+<tr><td>17</td><td>Ilham</td><td>71</td><td>70</td><td>72</td><td>74</td><td>71</td><td>73</td><td>74</td><td>71</td><td>72</td><td>71</td><td>17</td></tr>
+<tr><td>18</td><td>Dewi</td><td>70</td><td>69</td><td>71</td><td>73</td><td>70</td><td>72</td><td>73</td><td>70</td><td>71</td><td>70</td><td>18</td></tr>
+<tr><td>19</td><td>Yusuf</td><td>69</td><td>68</td><td>70</td><td>72</td><td>69</td><td>71</td><td>72</td><td>69</td><td>70</td><td>69</td><td>19</td></tr>
+<tr><td>20</td><td>Lina</td><td>68</td><td>67</td><td>69</td><td>71</td><td>68</td><td>70</td><td>71</td><td>68</td><td>69</td><td>68</td><td>20</td></tr>
+</table>
+</div>
+
+<!-- VISI MISI PANJANG -->
+<div class="card">
+<h2>🌟 Visi & Misi Sekolah</h2>
+
+<h3>Visi</h3>
+<p>
+Menjadi sekolah unggulan berbasis teknologi yang mampu menciptakan generasi muda yang cerdas,
+kreatif, inovatif, berkarakter, serta mampu bersaing di tingkat nasional maupun internasional
+dengan tetap menjunjung tinggi nilai moral, etika, dan budaya bangsa.
+</p>
+
+<h3>Misi</h3>
+<ul>
+<li>Menyelenggarakan pendidikan berkualitas dengan memanfaatkan teknologi modern.</li>
+<li>Mengembangkan potensi siswa secara akademik maupun non-akademik.</li>
+<li>Membentuk karakter siswa yang disiplin, bertanggung jawab, dan berakhlak mulia.</li>
+<li>Meningkatkan kompetensi guru agar profesional dan inovatif dalam mengajar.</li>
+<li>Menciptakan lingkungan sekolah yang nyaman, aman, dan mendukung proses belajar.</li>
+<li>Mendorong siswa untuk berpikir kritis, kreatif, dan mampu memecahkan masalah.</li>
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+function login(){
+let role=document.getElementById("role").value;
+let user=document.getElementById("username").value;
+let pass=document.getElementById("password").value;
+
+if(role=="admin" && user=="admin" && pass=="admin123"){
+alert("Login Admin Berhasil");
+document.getElementById("loginPage").style.display="none";
+document.getElementById("halaman").style.display="block";
+}
+else if(role=="user" && user=="siswa" && pass=="user123"){
+alert("Login User Berhasil");
+document.getElementById("loginPage").style.display="none";
+document.getElementById("halaman").style.display="block";
+}
+else{
+alert("Login Gagal");
+}
+}
+
+function logout(){
+document.getElementById("halaman").style.display="none";
+document.getElementById("loginPage").style.display="block";
+}
+</script>
+
+</body>
+</html>
